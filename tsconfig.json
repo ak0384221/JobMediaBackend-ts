@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "noEmit": true, // Optional - see note below
+    "target": "esnext",
+    "module": "nodenext",
+    "rewriteRelativeImportExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true
+  }
+}
+
+// {
+//   "compilerOptions": {
+//     /* --- Your Node.js Official Settings --- */
+//     "target": "esnext",
+//     "module": "nodenext",
+//     "rewriteRelativeImportExtensions": true,
+//     "erasableSyntaxOnly": true,
+//     "verbatimModuleSyntax": true,
+
+//     /* --- ADD THESE FOR THE BUILD --- */
+//     "noEmit": false, // CHANGED: Must be false to generate .js files
+//     "outDir": "./dist", // REQUIRED: The folder for your built code
+//     "rootDir": "./src", // REQUIRED: Where your source files live
+//     "sourceMap": true // RECOMMENDED: For debugging production errors
+//   },
+//   "include": ["src/**/*"]
+// }
