@@ -2,10 +2,11 @@ import mongoose from "mongoose";
 import { asyncHandler } from "../utils/asyncHandler.ts";
 import { Job } from "../models/job.model.ts";
 import { Application } from "../models/application.model.ts";
+import type { Request, Response } from "express";
 
 //  Submit job application
 
-const submitApplication = asyncHandler(async (req, res) => {
+const submitApplication = asyncHandler(async (req: Request, res: Response) => {
   const { job_id, name, email, resume_link, cover_note } = req.body;
   if (
     [job_id, name, email, resume_link, cover_note].some(

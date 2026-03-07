@@ -5,9 +5,9 @@ import { Job } from "../models/job.model.ts";
 import { asyncHandler } from "../utils/asyncHandler.ts";
 
 const getAllJobs = asyncHandler(async (req, res) => {
-  let limit = req.query.limit;
+  let limit = Number(req.query.limit);
 
-  if (!limit || limit == 0 || limit == "" || limit > 50) {
+  if (!limit || limit == 0 || limit > 50) {
     limit = 50;
   } else {
     limit = Number(limit);
@@ -20,11 +20,14 @@ const getAllJobs = asyncHandler(async (req, res) => {
 //  Get single job details
 
 const getSingleJob = asyncHandler(async (req, res) => {
-  const { id } = req.params;
-  if (!id && id == "") {
+  const id = req.params.id;
+
+  if (!id || id == "") {
     throw new Error("Id is required");
   }
-
+  if (typeof id != "string") {
+    throw new Error("Id must be a string");
+  }
   if (!mongoose.Types.ObjectId.isValid(id)) {
     return res.status(400).json({ message: "Invalid Job ID" });
   }
@@ -62,8 +65,12 @@ const createJob = asyncHandler(async (req, res) => {
 
 const deleteJob = asyncHandler(async (req, res) => {
   const { id } = req.params;
+
   if (!id && id == "") {
     throw new Error("Id is required");
+  }
+  if (typeof id != "string") {
+    throw new Error("Id must be a string");
   }
 
   if (!mongoose.Types.ObjectId.isValid(id)) {
